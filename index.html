@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Kamikaze | Painel da facção</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23D6177A'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23fff' stroke='%231A1014' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23C8102E'/%3E%3C/svg%3E">
+<script type="importmap">
+{"imports":{
+"react":"https://esm.sh/react@18.3.1",
+"react/":"https://esm.sh/react@18.3.1/",
+"react-dom":"https://esm.sh/react-dom@18.3.1?external=react",
+"react-dom/client":"https://esm.sh/react-dom@18.3.1/client?external=react",
+"motion/react":"https://esm.sh/motion@12.23.12/react?external=react,react-dom"
+}}
+</script>
+<link rel="preconnect" href="https://esm.sh" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="components/Particles.css?v=3">
+<link rel="stylesheet" href="components/JellyRadio.css">
+<link rel="stylesheet" href="components/GradientText.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Maru+Gothic:wght@400;700&family=Yuji+Boku&family=Playfair+Display:ital,wght@1,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFAFC;--sf:#fff;--sfa:rgba(255,250,252,.9);--ink:#4A2333;--mut:#8A5D6E;--line:#F3CDDB;--pink:#FDDDE8;--mag:#D4476F;--brand:#B3305F;--red:#C8372D;--on:#fff;--ok:#14573F;--okb:#D5F2E3;--okl:#23805F;--no:#8F1F18;--nob:#FFD9D5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2A1520;--sf:#3A1E2C;--sfa:rgba(42,21,32,.9);--ink:#FBE4EC;--mut:#D3A3B5;--line:#5A3345;--pink:#6B3248;--mag:#F08BAA;--brand:#FFC2D6;--red:#FF8A7E;--on:#2A1520;--ok:#C6F6DF;--okb:#1F5A44;--okl:#6FD1A8;--no:#FFD0CC;--nob:#6E2A2A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2A1520;--sf:#3A1E2C;--sfa:rgba(42,21,32,.9);--ink:#FBE4EC;--mut:#D3A3B5;--line:#5A3345;--pink:#6B3248;--mag:#F08BAA;--brand:#FFC2D6;--red:#FF8A7E;--on:#2A1520;--ok:#C6F6DF;--okb:#1F5A44;--okl:#6FD1A8;--no:#FFD0CC;--nob:#6E2A2A;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100%;background:#05020f;color:var(--ink);font:16px/1.55 'Zen Maru Gothic',system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--pink)}
+.bg{position:fixed;inset:0;z-index:0;background:radial-gradient(120% 90% at 20% 0%,#5b1550 0%,transparent 60%),radial-gradient(100% 80% at 90% 100%,#0b4a3a 0%,transparent 60%),linear-gradient(160deg,#2a0b26,#12061a 55%,#071a17);overflow:hidden}
+#particles{position:absolute;inset:0;width:100%;height:100%}
+h1,h2,h3{font-family:'Shippori Mincho',Georgia,serif;font-weight:800;margin:0 0 10px}
+h2{font-size:24px}h3{font-size:19px;margin-top:18px}
+a{color:var(--brand);font-weight:700}
+.btn{background:var(--mag);color:var(--on);border:0;border-radius:10px;padding:10px 16px;font:700 15px inherit;font-family:inherit;cursor:pointer;transition:transform .15s,opacity .15s}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn.red{background:var(--red);color:#fff}.btn.ghost{background:transparent;color:var(--mag);border:1.5px solid var(--mag)}.btn.sm{padding:5px 10px;font-size:13px}
+input,select{font:inherit;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--mag);outline-offset:2px}
+:disabled{opacity:.55;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.row>input,.row>select{flex:1 1 140px}.row>.s,input.s{flex:0 1 110px;width:110px}
+.box{background:var(--sf);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-bottom:18px}
+.mut{color:var(--mut)}.err{color:var(--red);font-weight:700;min-height:1.5em}
+.code{font:800 24px 'Shippori Mincho',monospace;letter-spacing:.08em;background:var(--pink);border:2px dashed var(--mag);border-radius:12px;padding:12px;text-align:center;word-break:break-all}
+#fall{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+.pt{position:absolute;top:-40px;opacity:.95;animation:fall linear infinite}
+.pt.p{color:#F8A6C2}.pt.w{color:#fff;filter:drop-shadow(0 0 1px rgba(179,48,95,.5))}
+.deco{display:none}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(45px,28vh) rotate(110deg)}50%{transform:translate(-15px,56vh) rotate(200deg)}75%{transform:translate(50px,84vh) rotate(290deg)}100%{transform:translate(10px,112vh) rotate(380deg)}}
+@keyframes in{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.sec.on,#login{animation:none!important}.fl,.fm,.sp,.orn svg,.kj::before,.kj::after{animation:none}}
+#login,#app{position:relative;z-index:1}
+.tor{display:block;width:40px;flex:none;filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 2px 6px rgba(0,0,0,.4))}.tor.big{width:78px;margin:0 auto 8px}
+.kz{margin:0;font:italic 800 clamp(38px,12.5vw,140px)/1.05 'Playfair Display','Times New Roman',serif;letter-spacing:.06em;color:#fff;-webkit-text-stroke:2px #000;paint-order:stroke fill;text-shadow:0 3px 0 rgba(0,0,0,.85),0 8px 22px rgba(0,0,0,.5)}
+.kj{font:400 clamp(20px,calc(var(--F,60px)*.5),44px) 'Yuji Boku','Shippori Mincho',serif;color:#fff;margin-top:8px;text-shadow:0 2px 0 #000,0 4px 14px rgba(0,0,0,.5)}
+.brush{display:none}
+.kz{text-shadow:0 3px 0 rgba(0,0,0,.85),0 8px 22px rgba(0,0,0,.5),0 0 28px rgba(248,166,194,.6)!important}
+.mk{--F:clamp(26px,calc((100cqw - 16px)/7.3),92px);--fs:calc(var(--F)*.52);display:grid;width:fit-content;max-width:100%;margin:0 auto;justify-items:stretch}
+.wd{position:relative;display:inline-block;text-align:center}
+.mk .kz{font-size:var(--F);margin-right:-.06em;white-space:nowrap}
+.wd::before,.wd::after{content:"";position:absolute;width:calc(var(--F)*.3);height:calc(var(--F)*.3);border:2px solid #F8A6C2;filter:drop-shadow(0 0 6px rgba(248,166,194,.9))}
+.wd::before{left:calc(var(--F)*-.05);top:calc(var(--F)*.02);border-right:0;border-bottom:0}.wd::after{right:calc(var(--F)*-.05);bottom:calc(var(--F)*.02);border-left:0;border-top:0}
+.fl{position:absolute;top:50%;width:var(--fs);height:var(--fs);margin-top:calc(var(--fs)/-2);color:#F8A6C2;filter:drop-shadow(0 0 8px rgba(248,166,194,.9));animation:spin 16s linear infinite}
+.fl.l{right:calc(100% + var(--fs)*.25)}.fl.r{left:calc(100% + var(--fs)*.25);color:#fff;animation-direction:reverse}
+.sp{position:absolute;width:calc(var(--F)*.24);height:calc(var(--F)*.24);filter:drop-shadow(0 0 5px #fff);animation:tw 2.6s ease-in-out infinite}
+.sp.s1{left:calc(var(--F)*.1);top:calc(var(--F)*-.22)}.sp.s2{right:calc(var(--F)*.1);bottom:calc(var(--F)*-.22);animation-delay:.9s}
+.orn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:calc(var(--F)*.14) 0 2px}
+.orn i{flex:1;height:2px;background:linear-gradient(90deg,transparent,#F8A6C2)}.orn i:last-child{transform:scaleX(-1)}
+.orn svg{width:24px;height:24px;flex:none;color:#fff;filter:drop-shadow(0 0 6px #F8A6C2);animation:spin 16s linear infinite}
+.orn .dm{width:8px;height:8px;flex:none;background:#F8A6C2;transform:rotate(45deg);box-shadow:0 0 8px #F8A6C2}
+.kj{text-align:center}
+.fm{width:20px;height:20px;flex:none;color:#F8A6C2;animation:spin 16s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.6)}50%{opacity:1;transform:scale(1.15)}}
+#jr-prof{display:flex;justify-content:center;margin:0 0 6px}#jr-prof>.seg{flex:1;margin:0 0 6px}
+#jr-prof .jelly-radio__skin{font-family:inherit;font-size:15px;font-weight:700;box-shadow:inset 0 0 0 1.5px var(--line)}
+#jr-prof .jelly-radio__chip[data-on="true"] .jelly-radio__skin{box-shadow:inset 0 0 0 1.5px var(--mag)}
+#login{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 14px;animation:in .5s}
+.lw,.hero .in{container-type:inline-size;width:100%;max-width:480px;margin-inline:auto;text-align:center}@media (min-width:900px){.lw,.hero .in{max-width:540px}}.lw .box{text-align:left;margin-top:20px;background:var(--sfa)}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:10px 0;font-size:14px}.chk input{margin-top:4px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}.seg .btn{background:var(--sf);color:var(--ink);border:1.5px solid var(--line)}.seg .btn[aria-pressed="true"]{background:var(--mag);color:var(--on);border-color:var(--mag)}
+.lk{color:#fff;font-size:14px;text-shadow:0 1px 2px #000}.lk a{color:#fff}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--sfa);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:10px;padding:8px 14px;max-width:1000px;margin:0 auto}
+.logo{font:italic 800 22px 'Playfair Display',serif;letter-spacing:.06em;color:#fff;-webkit-text-stroke:1px #000;paint-order:stroke fill;text-shadow:0 2px 0 rgba(0,0,0,.8)}
+#who{margin-left:auto;color:var(--mut);font-size:14px}
+#nav{display:flex;gap:6px;overflow-x:auto;padding:0 14px 10px;max-width:1000px;margin:0 auto}
+#nav a{padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--sf);color:var(--ink);text-decoration:none;font-weight:700;white-space:nowrap}
+#nav a[aria-current="page"]{background:var(--mag);border-color:var(--mag);color:var(--on)}
+main{max-width:1000px;margin:0 auto;padding:22px 14px 50px}
+.sec{display:none}.sec.on{display:block;animation:in .35s}
+.sec.on:not(#inicio){background:var(--sfa);border-radius:18px;padding:18px;margin-top:14px}
+.hero{position:relative;min-height:64svh;display:grid;place-items:center;text-align:center;padding:36px 14px;margin:-22px -14px 18px}
+.hero .in{position:relative}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.grid .box{margin:0;background:var(--sfa)}
+.big{font:800 28px 'Shippori Mincho',serif;word-break:break-word}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:820px}
+th{text-align:left;padding:8px 6px;border-bottom:2px solid var(--line);font-size:14px;color:var(--mut)}th.mt{background:var(--mag);color:var(--on);border-radius:8px 8px 0 0;text-align:center}
+td{padding:4px;border-bottom:1px solid var(--line)}td input,td select{width:100%}td.num{color:var(--mut);width:34px}
+td.meta{font:800 20px 'Shippori Mincho',serif;color:var(--brand);text-align:center;background:var(--pink)}
+input.hit{border-color:var(--okl);background:var(--okb)}
+.sit.s-pago,.res-ganhou{background:var(--okb);color:var(--ok);border-color:var(--okl);font-weight:700}
+.sit.s-nao,.res-perdeu{background:var(--nob);color:var(--no);border-color:var(--red);font-weight:700}
+.res-ganhou,.res-perdeu{padding:4px 12px;border:1.5px solid;border-radius:10px}
+.list{list-style:none;margin:0;padding:0}.list li{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 0;border-top:1px dashed var(--line)}
+.grow{flex:1 1 220px}.grow small{display:block;color:var(--mut)}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--sf);border:1.5px solid var(--line);border-radius:10px;padding:2px 4px 2px 10px;margin:0 6px 6px 0}.chip button{background:none;border:0;color:var(--mut);font-size:18px;cursor:pointer}
+.rules{display:grid;gap:8px;margin-bottom:18px}.rule{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--sf);border:1.5px solid var(--line);border-radius:12px}.rule b{color:var(--brand)}.rule.c{background:var(--pink)}
+.calc{background:var(--pink);border:1.5px dashed var(--mag);border-radius:12px;padding:12px 14px;margin-bottom:12px;line-height:1.9}.calc b{color:var(--brand)}
+.slots{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}@media (min-width:640px){.slots{grid-template-columns:repeat(4,1fr)}}
+.slot{position:relative}.slot label{display:flex;align-items:center;justify-content:center;aspect-ratio:3/4;border:2.5px dashed var(--mag);border-radius:18px;background:var(--sf);cursor:pointer;font-weight:700;color:var(--mag);text-align:center;overflow:hidden}
+.slot.has label{border-style:solid}.slot img{width:100%;height:100%;object-fit:cover}.slot .btn{position:absolute;top:6px;right:6px}
+.legal p,.legal li{max-width:70ch}footer{background:var(--sfa);border-top:1px solid var(--line);padding:16px 14px;text-align:center;color:var(--mut);font-size:14px}
+.gt{-webkit-text-stroke:0!important;text-shadow:none!important}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40;max-width:92%}#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sk" viewBox="-20 -20 40 40"><g fill="currentColor"><path id="pt" d="M0 0C-7-5-7-14-2.5-17L0-14.5L2.5-17C7-14 7-5 0 0Z"/><use href="#pt" transform="rotate(72)"/><use href="#pt" transform="rotate(144)"/><use href="#pt" transform="rotate(216)"/><use href="#pt" transform="rotate(288)"/></g><circle r="2.2" fill="#E0658A"/></symbol></svg>
+<div class="bg" aria-hidden="true"><div id="particles"></div></div>
+<div id="fall" aria-hidden="true"></div>
+
+<div id="login" hidden>
+  <div class="lw">
+    <div class="mk"><div class="wd"><svg class="fl l" viewBox="-20 -20 40 40" aria-hidden="true"><use href="#sk" x="-20" y="-20" width="40" height="40"/></svg><h1 class="kz">KAMIKAZE</h1><svg class="fl r" viewBox="-20 -20 40 40" aria-hidden="true"><use href="#sk" x="-20" y="-20" width="40" height="40"/></svg><svg class="sp s1" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10Q1.5-1.5 10 0Q1.5 1.5 0 10Q-1.5 1.5-10 0Q-1.5-1.5 0-10Z" fill="#fff"/></svg><svg class="sp s2" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10Q1.5-1.5 10 0Q1.5 1.5 0 10Q-1.5 1.5-10 0Q-1.5-1.5 0-10Z" fill="#fff"/></svg></div><div class="orn" aria-hidden="true"><i></i><b class="dm"></b><svg viewBox="-20 -20 40 40"><use href="#sk" x="-20" y="-20" width="40" height="40"/></svg><b class="dm"></b><i></i></div><div class="kj" aria-hidden="true">神風</div></div>
+    <div id="lbox" class="box"></div>
+    <p class="lk"><a href="#termos">Termos de Uso</a> | <a href="#privacidade">Política de Privacidade</a></p>
+  </div>
+</div>
+
+<div id="app" hidden>
+<header class="top"><div class="bar"><svg class="fm" viewBox="-20 -20 40 40" aria-hidden="true"><use href="#sk" x="-20" y="-20" width="40" height="40"/></svg><b class="logo">KAMIKAZE</b><svg class="fm" viewBox="-20 -20 40 40" aria-hidden="true"><use href="#sk" x="-20" y="-20" width="40" height="40"/></svg><span id="who"></span><button class="btn ghost sm" id="outb" data-act="out" hidden>Sair</button></div><nav id="nav" aria-label="Seções"></nav></header>
+<main>
+<section id="inicio" class="sec">
+  <div class="hero">
+    <div class="in">
+      <div class="mk"><div class="wd"><svg class="fl l" viewBox="-20 -20 40 40" aria-hidden="true"><use href="#sk" x="-20" y="-20" width="40" height="40"/></svg><h1 class="kz">KAMIKAZE</h1><svg class="fl r" viewBox="-20 -20 40 40" aria-hidden="true"><use href="#sk" x="-20" y="-20" width="40" height="40"/></svg><svg class="sp s1" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10Q1.5-1.5 10 0Q1.5 1.5 0 10Q-1.5 1.5-10 0Q-1.5-1.5 0-10Z" fill="#fff"/></svg><svg class="sp s2" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-10Q1.5-1.5 10 0Q1.5 1.5 0 10Q-1.5 1.5-10 0Q-1.5-1.5 0-10Z" fill="#fff"/></svg></div><div class="orn" aria-hidden="true"><i></i><b class="dm"></b><svg viewBox="-20 -20 40 40"><use href="#sk" x="-20" y="-20" width="40" height="40"/></svg><b class="dm"></b><i></i></div><div class="kj" aria-hidden="true">神風</div></div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="box"><h3>Saldo do painel</h3><div class="big" id="sal">$ 0</div>
+      <div class="row" style="margin-top:10px"><input id="sin" type="number" min="0" placeholder="Novo saldo" data-p="saldo" aria-label="Novo saldo"><button class="btn sm" data-act="sal" data-p="saldo">Ajustar</button></div></div>
+    <div class="box"><h3>Número da rádio</h3><input id="radio" data-p="radio" placeholder="Ex.: 123.4" inputmode="decimal" aria-label="Número da rádio" style="width:100%"><p class="mut" style="margin:8px 0 0">Só o líder altera.</p></div>
+    <div class="box" id="alrbox" hidden><h3>Alerta de acesso</h3><p id="alr" class="err"></p></div>
+  </div>
+</section>
+
+<section id="membros" class="sec">
+  <h2>Metas dos membros</h2>
+  <p>Meta de cada membro: <b>1.500 papéis</b>. O membro lança quantos papéis fez. Gerente e líder marcam pago ou não pago.</p>
+  <div class="box wrap"><table>
+    <thead><tr><th></th><th>Nome</th><th>Passaporte</th><th>Cargo</th><th>Papéis feitos</th><th class="mt">META 1.500</th><th>Situação</th></tr></thead>
+    <tbody id="mb"></tbody></table></div>
+</section>
+
+<section id="acoes" class="sec">
+  <h2>Ações</h2>
+  <div class="box">
+    <div class="row"><input id="an" placeholder="Nome da ação" data-p="ac" aria-label="Nome da ação"><input id="ad" type="date" data-p="ac" aria-label="Data"><select id="ar" data-p="ac" aria-label="Resultado"><option value="ganhou">Ganhou</option><option value="perdeu">Perdeu</option></select></div>
+    <div class="row"><input id="pn" placeholder="Nome do participante" data-p="ac" aria-label="Nome do participante"><input id="pi" class="s" placeholder="ID" inputmode="numeric" data-p="ac" aria-label="ID do participante"><button class="btn ghost" data-act="padd" data-p="ac">Adicionar participante</button></div>
+    <div id="chips"></div><p class="mut" id="pc">0 participantes</p>
+    <button class="btn" data-act="ac" data-p="ac">Registrar ação</button>
+  </div>
+  <ul class="list" id="acl"></ul>
+</section>
+
+<section id="lavagem" class="sec">
+  <h2>Calculadora de lavagem</h2>
+  <div class="rules">
+    <div class="rule"><span>Parceiro abaixo de 1 milhão</span><b>28%</b></div>
+    <div class="rule"><span>Parceiro de 1 milhão para cima</span><b>25%</b></div>
+    <div class="rule"><span>Pista (desconhecido)</span><b>30%</b></div>
+    <div class="rule c"><span>Comissão do player, tirada do valor sujo bruto</span><b>10%</b></div>
+  </div>
+  <div class="box">
+    <div class="row"><select id="lt" data-p="lav" aria-label="Tipo"><option value="par">Parceiro</option><option value="pista">Pista (desconhecido)</option></select><input id="lv" type="number" min="0" inputmode="numeric" placeholder="Valor sujo" data-p="lav" aria-label="Valor sujo"></div>
+    <div class="row"><input id="ln" placeholder="Nome do player" data-p="lav" aria-label="Nome do player"><input id="li" class="s" placeholder="ID" inputmode="numeric" data-p="lav" aria-label="ID do player"></div>
+    <div class="calc" id="lres"></div>
+    <button class="btn" data-act="lreg" data-p="lav">Registrar lavagem</button>
+  </div>
+  <h3>Histórico</h3><ul class="list" id="lh"></ul>
+</section>
+
+<section id="farda" class="sec">
+  <h2>Fardamento</h2>
+  <p>Quatro espaços para a roupa da facção. Líder e gerente enviam ou removem as fotos. Os demais só visualizam.</p>
+  <div class="slots" id="fg"></div>
+</section>
+
+<section id="acessos" class="sec">
+  <h2>Acessos</h2>
+  <div class="box"><h3 style="margin-top:0">Senha de gerente ou cozinheiro</h3>
+    <div class="row"><select id="ap" aria-label="Cargo"><option value="gerente">Gerente</option><option value="cozinheiro">Cozinheiro</option></select><input id="a1" type="password" autocomplete="new-password" placeholder="Nova senha, 8 ou mais caracteres" aria-label="Nova senha"><button class="btn" data-act="ap">Definir senha</button></div></div>
+  <div class="box"><h3 style="margin-top:0">Senha do líder</h3>
+    <div class="row"><input id="o0" type="password" autocomplete="current-password" placeholder="Senha atual" aria-label="Senha atual"><input id="o1" type="password" autocomplete="new-password" placeholder="Nova senha" aria-label="Nova senha do líder"><button class="btn" data-act="pl">Trocar senha</button></div>
+    <button class="btn ghost" data-act="nrec">Gerar novo código de recuperação</button><p id="rc" class="code" hidden></p></div>
+  <div class="box"><h3 style="margin-top:0">Tentativas de acesso com erro</h3><ul class="list" id="fl"></ul></div>
+</section>
+
+<section id="privacidade" class="sec legal">
+  <h2>Política de Privacidade</h2>
+  <p>Esta política segue a Lei Geral de Proteção de Dados (Lei 13.709/2018, LGPD).</p>
+  <h3>Quem trata os dados</h3><p>O painel organiza uma facção fictícia de um servidor de roleplay no FiveM. O controlador dos dados é o líder da facção, que define o canal de contato para pedidos dos titulares.</p>
+  <h3>Dados tratados</h3><p>Nomes de personagens, passaportes (IDs do jogo), papéis feitos, resultados de ações, valores do jogo, número da rádio e fotos do fardamento. Não peça nem registre documentos pessoais reais, dados de saúde ou outros dados sensíveis.</p>
+  <h3>Onde ficam</h3><p>No armazenamento do navegador do aparelho usado. O painel não envia esses dados a um servidor próprio. As fontes são carregadas do Google Fonts, que pode registrar o endereço IP de quem acessa.</p>
+  <h3>Finalidade e base legal</h3><p>Organização interna do jogo. Bases: consentimento (art. 7, I) e legítimo interesse (art. 7, IX). Não há publicidade, venda de dados nem rastreamento.</p>
+  <h3>Seus direitos (art. 18)</h3><ul><li>Confirmar se há tratamento e acessar os dados.</li><li>Corrigir dados incompletos ou errados.</li><li>Pedir anonimização, bloqueio ou eliminação.</li><li>Pedir portabilidade e informação sobre compartilhamento.</li><li>Revogar o consentimento a qualquer momento.</li></ul><p>Peça ao líder. Você também pode apagar tudo limpando os dados do site no navegador.</p>
+  <h3>Segurança</h3><p>Senhas são guardadas apenas como hash com sal, há bloqueio após tentativas erradas e a sessão encerra por inatividade. Nenhum sistema é totalmente seguro.</p>
+  <h3>Retenção e mudanças</h3><p>Os dados ficam enquanto a facção usar o painel. Esta política pode ser atualizada, e a versão em vigor é a desta página.</p>
+</section>
+
+<section id="termos" class="sec legal">
+  <h2>Termos de Uso</h2>
+  <h3>1. Aceite</h3><p>Ao entrar no painel você concorda com estes termos e com a Política de Privacidade.</p>
+  <h3>2. Finalidade</h3><p>Uso exclusivo para organizar uma facção em servidor de roleplay no FiveM. Valores, ações e lavagem são parte do jogo e não têm relação com dinheiro real.</p>
+  <h3>3. Acessos e cargos</h3><p>Cada cargo (líder, gerente e cozinheiro) tem permissões próprias. Não compartilhe sua senha. Tudo que for feito com um acesso é responsabilidade de quem o usa.</p>
+  <h3>4. Conduta</h3><p>Não registre dados pessoais reais de terceiros nem conteúdo ilegal, ofensivo ou que viole as regras do servidor.</p>
+  <h3>5. Dados e disponibilidade</h3><p>Os dados ficam no aparelho usado. O líder deve manter cópia das informações importantes. Não há garantia de disponibilidade contínua.</p>
+  <h3>6. Responsabilidade</h3><p>O painel é oferecido como está, sem garantia de resultado. Não nos responsabilizamos por perdas de dados do jogo ou do aparelho.</p>
+  <h3>7. Mudanças e lei aplicável</h3><p>Os termos podem ser atualizados. Aplica-se a legislação brasileira.</p>
+</section>
+</main>
+<footer><a href="#privacidade">Política de Privacidade</a> | <a href="#termos">Termos de Uso</a><br>Os dados ficam salvos somente neste aparelho.</footer>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const P1=v=>(Number(v)||0).toLocaleString('pt-BR'),N=v=>'$ '+P1(v),fd=d=>d?d.split('-').reverse().join('/'):'';
+const KEY='kamikaze-v1',META=1500,RN={lider:'Líder',gerente:'Gerente',cozinheiro:'Cozinheiro'};
+let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.m)S={radio:'',painel:0,ok:false,auth:{},fails:[],ac:[],lav:[],uni:[null,null,null,null],m:Array.from({length:60},()=>({n:'',id:'',c:'Membro',f:0,s:''}))};
+let role=null,tm,pend=[],lm='login',prof='lider',code='',cur='inicio';
+try{role=sessionStorage.getItem('kz-role')}catch(e){}
+if(role&&!S.auth[role])role=null;
+function save(){clearTimeout(tm);tm=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Não foi possível salvar. Use imagens menores.')}},200)}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2800)}
+const PM={member:['lider','gerente'],farm:['lider','gerente','cozinheiro'],sit:['lider','gerente'],ac:['lider','gerente','cozinheiro'],lav:['lider','gerente'],farda:['lider','gerente'],acessos:['lider'],radio:['lider'],saldo:['lider'],del:['lider','gerente','cozinheiro']};
+const can=a=>!!role&&(PM[a]||[]).includes(role);
+const sees=id=>!role?false:id==='lavagem'?can('lav'):id==='acessos'?can('acessos'):true;
+const OK2=['Membro','Cozinheiro'];
+
+/* autenticação local */
+const rnd=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function hp(p,s){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(s),iterations:150000,hash:'SHA-256'},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function setPw(r,p){const s=rnd(16);S.auth[r]={s,h:await hp(p,s)};save()}
+async function chk(r,p){const a=S.auth[r];return!!a&&await hp(p,a.s)===a.h}
+function recCode(){return[...crypto.getRandomValues(new Uint8Array(12))].map(x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join('').replace(/(.{4})(?=.)/g,'$1-')}
+const msg=t=>{const e=$('#lmsg');if(e)e.textContent=t};
+const locked=()=>S.fails.filter(f=>Date.now()-f.t<3e5).length>=5;
+function fail(r){S.fails.push({t:Date.now(),r});S.fails=S.fails.slice(-50);save()}
+function enter(r){role=r;try{sessionStorage.setItem('kz-role',r)}catch(e){}location.hash='#inicio';route()}
+function logout(){role=null;try{sessionStorage.removeItem('kz-role')}catch(e){}lm='login';location.hash='#inicio';route()}
+
+function rLogin(){
+  jellyOff();
+  const b=$('#lbox'),first=!S.auth.lider,tm2=S.ok?'':'<label class="chk"><input type="checkbox" id="acc"><span>Li e aceito os <a href="#termos">Termos de Uso</a> e a <a href="#privacidade">Política de Privacidade</a>.</span></label>';
+  if(lm==='code'){b.innerHTML=`<h2>Código de recuperação</h2><p>Guarde este código. Ele aparece só agora e é a única forma de redefinir a senha do líder.</p><p class="code">${code}</p><button class="btn" data-act="cont">Anotei o código</button>`;return}
+  if(first){b.innerHTML=`<h2>Criar senha do líder</h2><p>Primeiro acesso. Defina uma senha com 8 ou mais caracteres.</p><div class="row"><input id="lpw" type="password" autocomplete="new-password" placeholder="Senha" aria-label="Senha"></div><div class="row"><input id="lpw2" type="password" autocomplete="new-password" placeholder="Repita a senha" aria-label="Repita a senha"></div>${tm2}<p id="lmsg" class="err" role="alert"></p><button class="btn red" data-act="mk">Criar senha</button>`;return}
+  if(lm==='rec'){b.innerHTML=`<h2>Redefinir senha do líder</h2><p>Use o código de recuperação gerado no primeiro acesso.</p><div class="row"><input id="rcd" placeholder="Código de recuperação" aria-label="Código de recuperação"></div><div class="row"><input id="lpw" type="password" autocomplete="new-password" placeholder="Nova senha" aria-label="Nova senha"></div><div class="row"><input id="lpw2" type="password" autocomplete="new-password" placeholder="Repita a nova senha" aria-label="Repita a nova senha"></div><p id="lmsg" class="err" role="alert"></p><button class="btn red" data-act="rc">Redefinir</button> <button class="btn ghost" data-act="back">Voltar</button>`;return}
+  b.innerHTML=`<h2>Entrar</h2><div id="jr-prof"><div class="seg" role="group" aria-label="Cargo">${ROLES.map(r=>`<button class="btn" data-act="prof" data-r="${r}" aria-pressed="${prof===r}">${RN[r]}</button>`).join('')}</div></div><div class="row"><input id="lpw" type="password" autocomplete="current-password" placeholder="Senha" aria-label="Senha"></div>${tm2}<p id="lmsg" class="err" role="alert"></p><button class="btn red" data-act="in">Entrar</button> <button class="btn ghost" data-act="forgot">Esqueci a senha do líder</button>`;
+  jellyProf();
+}
+const ROLES=['lider','gerente','cozinheiro'];
+function jellyOff(){if(window.kzJelly)kzJelly.off()}
+function jellyProf(){const el=$('#jr-prof');if(!el||!window.kzJelly)return;kzJelly.on(el,{items:ROLES.map(r=>({value:r,label:RN[r]})),defaultValue:prof,ariaLabel:'Cargo',onChange:v=>{prof=v;msg('')}})}
+addEventListener('kz-ready',()=>{if(!role)jellyProf()});
+async function doIn(){
+  if(locked())return msg('Muitas tentativas erradas. Aguarde 5 minutos.');
+  if(!S.ok&&!$('#acc').checked)return msg('Aceite os termos para continuar.');
+  if(!S.auth[prof])return msg('Este acesso ainda não tem senha. Peça ao líder.');
+  if(await chk(prof,$('#lpw').value)){S.ok=true;save();enter(prof)}else{fail(prof);msg('Senha incorreta.')}
+}
+async function doMk(){
+  const p=$('#lpw').value;
+  if(p.length<8)return msg('A senha precisa ter 8 ou mais caracteres.');
+  if(p!==$('#lpw2').value)return msg('As senhas não são iguais.');
+  if(!S.ok&&!$('#acc').checked)return msg('Aceite os termos para continuar.');
+  await setPw('lider',p);code=recCode();await setPw('rec',code.replace(/-/g,''));S.ok=true;save();lm='code';rLogin()
+}
+async function doRc(){
+  if(locked())return msg('Muitas tentativas erradas. Aguarde 5 minutos.');
+  const p=$('#lpw').value;
+  if(p.length<8)return msg('A senha precisa ter 8 ou mais caracteres.');
+  if(p!==$('#lpw2').value)return msg('As senhas não são iguais.');
+  if(!(await chk('rec',$('#rcd').value.toUpperCase().replace(/[^A-Z0-9]/g,'')))){fail('recuperação');return msg('Código incorreto.')}
+  await setPw('lider',p);code=recCode();await setPw('rec',code.replace(/-/g,''));save();lm='code';rLogin()
+}
+
+/* renderização */
+function applyAll(){
+  $('#who').textContent=role?RN[role]:'';$('#outb').hidden=!role;
+  const L=[['inicio','Início'],['membros','Metas'],['acoes','Ações'],['lavagem','Lavagem'],['farda','Fardamento'],['acessos','Acessos']].filter(x=>sees(x[0])),h=cur;
+  $('#nav').innerHTML=role?L.map(x=>`<a href="#${x[0]}"${h===x[0]?' aria-current="page"':''}>${x[1]}</a>`).join(''):'<a href="#inicio">Entrar</a>';
+  $$('[data-p]').forEach(x=>{const k=x.dataset.p;
+    if(k==='cargo'){const m=S.m[+x.dataset.i];x.disabled=!(role==='lider'||(role==='gerente'&&OK2.includes(m.c)));[...x.options].forEach(o=>o.disabled=role!=='lider'&&(o.value==='Gerente'||o.value==='Líder'));return}
+    x.disabled=!can(k)})
+}
+function rMem(){
+  $('#mb').innerHTML=S.m.map((m,i)=>`<tr><td class="num">${i+1}</td><td><input data-p="member" data-i="${i}" data-k="n" value="${esc(m.n)}" placeholder="Nome" aria-label="Nome ${i+1}"></td><td><input data-p="member" data-i="${i}" data-k="id" value="${esc(m.id)}" inputmode="numeric" placeholder="Passaporte" aria-label="Passaporte ${i+1}"></td><td><select data-p="cargo" data-i="${i}" data-k="c" aria-label="Cargo ${i+1}">${['Membro','Cozinheiro','Gerente','Líder'].map(c=>`<option${m.c===c?' selected':''}>${c}</option>`).join('')}</select></td><td><input type="number" min="0" class="${m.f>=META?'hit':''}" data-p="farm" data-i="${i}" data-k="f" value="${m.f||''}" inputmode="numeric" aria-label="Papéis feitos ${i+1}"></td><td class="meta">1.500</td><td><select data-p="sit" data-i="${i}" data-k="s" class="sit s-${m.s}" aria-label="Situação ${i+1}"><option value="">Marcar</option><option value="pago"${m.s==='pago'?' selected':''}>Pago</option><option value="nao"${m.s==='nao'?' selected':''}>Não pago</option></select></td></tr>`).join('')
+}
+function rHome(){
+  $('#sal').textContent=N(S.painel);$('#radio').value=S.radio;
+  const n=S.fails.filter(f=>Date.now()-f.t<864e5).length;$('#alrbox').hidden=!(role==='lider'&&n>0);$('#alr').textContent=n+(n===1?' tentativa':' tentativas')+' de acesso com erro nas últimas 24 horas. Veja em Acessos.'
+}
+function rChips(){$('#chips').innerHTML=pend.map((x,i)=>`<span class="chip">${esc(x.n)} (ID ${esc(x.id)})<button data-act="prm" data-i="${i}" aria-label="Remover">×</button></span>`).join('');$('#pc').textContent=pend.length+(pend.length===1?' participante':' participantes')}
+function rAc(){
+  $('#acl').innerHTML=S.ac.length?S.ac.slice(-50).reverse().map(a=>{const i=S.ac.indexOf(a);return`<li><div class="grow"><b>${esc(a.t)}</b><small>${fd(a.d)}. ${a.p.length} ${a.p.length===1?'participante':'participantes'}: ${esc(a.p.map(x=>x.n+' (ID '+x.id+')').join(', '))}</small></div><span class="res-${a.r}">${a.r==='ganhou'?'Ganhou':'Perdeu'}</span>${can('del')?`<button class="btn ghost sm" data-act="acd" data-i="${i}">Excluir</button>`:''}</li>`}).join(''):'<li class="mut">Nenhuma ação registrada. Registre a primeira acima.</li>';
+  rChips()
+}
+function lc(){const v=Math.max(0,+$('#lv').value||0),t=$('#lt').value,p=t==='pista'?30:(v>=1e6?25:28),tx=Math.round(v*p/100),co=Math.round(v*.1);return{v,t,p,tx,pa:v-tx,co,re:tx-co}}
+function lres(){
+  const c=lc();if(!c.v){$('#lres').textContent='Digite o valor sujo para calcular.';return}
+  const fx=c.t==='pista'?'Pista (desconhecido)':(c.v>=1e6?'Parceiro de 1 milhão para cima':'Parceiro abaixo de 1 milhão');
+  $('#lres').innerHTML=`<b>${fx}: ${c.p}%</b><br>Taxa: ${c.p}% x ${P1(c.v)} = ${P1(c.tx)}<br>Valor passado ao ${c.t==='pista'?'cliente da pista':'parceiro'}: ${P1(c.v)} menos ${P1(c.tx)} = <b>${P1(c.pa)}</b><br>Comissão do player: 10% x ${P1(c.v)} = ${P1(c.co)}<br>Resta para o painel: ${P1(c.tx)} menos ${P1(c.co)} = <b>${P1(c.re)}</b>`
+}
+function rLav(){lres();$('#lh').innerHTML=S.lav.length?S.lav.slice(-30).reverse().map(l=>`<li><div class="grow"><b>${N(l.v)} sujo, ${l.t==='pista'?'pista':'parceiro'} ${l.p}%</b><small>${fd(l.d)}. Player: ${esc(l.n)} (ID ${esc(l.id)}). Passado: ${N(l.pa)}. Comissão: ${N(l.co)}. Painel: ${N(l.re)}</small></div></li>`).join(''):'<li class="mut">Nenhuma lavagem registrada.</li>'}
+function rFarda(){$('#fg').innerHTML=[0,1,2,3].map(i=>{const u=S.uni[i];return`<div class="slot${u?' has':''}"><label>${u?`<img src="${u}" alt="Roupa ${i+1}">`:'<span>Espaço '+(i+1)+(can('farda')?'<br>Enviar foto':'<br>Sem foto')+'</span>'}<input type="file" accept="image/*" data-p="farda" data-sl="${i}" hidden aria-label="Enviar roupa ${i+1}"></label>${u&&can('farda')?`<button class="btn red sm" data-act="ud" data-i="${i}">Remover</button>`:''}</div>`}).join('');applyAll()}
+function rFails(){$('#fl').innerHTML=S.fails.length?S.fails.slice(-10).reverse().map(f=>`<li>${new Date(f.t).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}, acesso: ${esc(f.r)}</li>`).join(''):'<li class="mut">Nenhuma tentativa com erro.</li>'}
+function route(){
+  const h=(location.hash||'#inicio').slice(1),pub=h==='privacidade'||h==='termos';
+  const id=pub?h:(['inicio','membros','acoes','lavagem','farda','acessos'].includes(h)&&sees(h))?h:'inicio';
+  cur=id;
+  $('#login').hidden=!!role||pub;$('#app').hidden=!role&&!pub;
+  $$('.sec').forEach(s=>s.classList.toggle('on',s.id===id));
+  if(!role&&!pub)rLogin();
+  if(role){rHome();rAc();rLav();rFarda();rFails()}
+  applyAll();scrollTo(0,0)
+}
+function shrink(f){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.72))};im.src=r.result};r.readAsDataURL(f)})}
+
+/* eventos */
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,i=+b.dataset.i;
+  if(a==='prof'){prof=b.dataset.r;rLogin()}
+  else if(a==='in')await doIn();
+  else if(a==='mk')await doMk();
+  else if(a==='rc')await doRc();
+  else if(a==='cont')enter('lider');
+  else if(a==='forgot'){lm='rec';rLogin()}
+  else if(a==='back'){lm='login';rLogin()}
+  else if(a==='out')logout();
+  else if(a==='sal'&&can('saldo')){const v=$('#sin').value;if(v==='')return toast('Digite o novo saldo.');S.painel=Math.max(0,+v);$('#sin').value='';save();rHome()}
+  else if(a==='padd'&&can('ac')){const n=$('#pn').value.trim(),id=$('#pi').value.trim();if(!n||!id)return toast('Digite nome e ID do participante.');pend.push({n,id});$('#pn').value='';$('#pi').value='';rChips();$('#pn').focus()}
+  else if(a==='prm'){pend.splice(i,1);rChips()}
+  else if(a==='ac'&&can('ac')){const t=$('#an').value.trim();if(!t)return toast('Digite o nome da ação.');if(!pend.length)return toast('Adicione ao menos um participante.');S.ac.push({t,d:$('#ad').value||new Date().toISOString().slice(0,10),r:$('#ar').value,p:pend});pend=[];$('#an').value='';save();rAc();toast('Ação registrada.')}
+  else if(a==='acd'&&can('del')){S.ac.splice(i,1);save();rAc()}
+  else if(a==='lreg'&&can('lav')){const c=lc(),n=$('#ln').value.trim(),id=$('#li').value.trim();if(!c.v)return toast('Digite o valor sujo.');if(!n||!id)return toast('Digite nome e ID do player.');S.lav.push({...c,n,id,d:new Date().toISOString().slice(0,10)});S.painel+=c.re;$('#lv').value='';save();rLav();rHome();toast('Lavagem registrada. Painel atualizado.')}
+  else if(a==='ud'&&can('farda')){S.uni[i]=null;save();rFarda()}
+  else if(a==='ap'&&can('acessos')){const p=$('#a1').value;if(p.length<8)return toast('A senha precisa ter 8 ou mais caracteres.');await setPw($('#ap').value,p);$('#a1').value='';toast('Senha definida.')}
+  else if(a==='pl'&&can('acessos')){const p=$('#o1').value;if(!(await chk('lider',$('#o0').value))){fail('troca de senha');rFails();return toast('Senha atual incorreta.')}if(p.length<8)return toast('A nova senha precisa ter 8 ou mais caracteres.');await setPw('lider',p);$('#o0').value=$('#o1').value='';toast('Senha do líder trocada.')}
+  else if(a==='nrec'&&can('acessos')){const c=recCode();await setPw('rec',c.replace(/-/g,''));const r=$('#rc');r.textContent=c;r.hidden=false;toast('Novo código gerado. Anote agora.')}
+});
+document.addEventListener('input',e=>{
+  const t=e.target,k=t.dataset.k;
+  if(k){const i=+t.dataset.i,m=S.m[i];if(!m)return;
+    if(k==='c'){if(!(role==='lider'||(role==='gerente'&&OK2.includes(m.c)&&OK2.includes(t.value)))){t.value=m.c;return}}
+    else if(!can({n:'member',id:'member',f:'farm',s:'sit'}[k]))return;
+    m[k]=k==='f'?Math.max(0,parseInt(t.value)||0):t.value;
+    if(k==='f')t.classList.toggle('hit',m.f>=META);
+    if(k==='s')t.className='sit s-'+t.value;
+    if(k==='c')applyAll();
+    save()}
+  else if(t.id==='radio'&&can('radio')){S.radio=t.value;save()}
+  else if(t.id==='lv'||t.id==='lt')lres()
+});
+document.addEventListener('change',async e=>{
+  const t=e.target;if(t.dataset.sl===undefined||!can('farda')||!t.files[0])return;
+  S.uni[+t.dataset.sl]=await shrink(t.files[0]);save();rFarda()
+});
+addEventListener('hashchange',route);
+let last=Date.now();['pointerdown','keydown'].forEach(v=>addEventListener(v,()=>last=Date.now()));
+setInterval(()=>{if(role&&Date.now()-last>18e5){logout();toast('Sessão encerrada por inatividade.')}},3e4);
+
+/* pétalas */
+(function(){const fl=(c,s)=>`<svg class="${c}" style="${s}" viewBox="-20 -20 40 40" aria-hidden="true"><use href="#sk" x="-20" y="-20" width="40" height="40"/></svg>`;let h='';for(let i=0;i<45;i++){const z=14+Math.random()*18;h+=fl('pt '+(i%3===0?'w':'p'),`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${9+Math.random()*8}s;animation-delay:${-Math.random()*14}s`)}$('#fall').innerHTML=h;const d=document.createElement('div');d.className='deco';d.setAttribute('aria-hidden','true');d.innerHTML=[[3,12,64],[88,8,48],[8,52,40],[92,46,72],[4,84,56],[84,88,44],[48,94,36]].map(([x,y,z])=>fl('',`left:${x}%;top:${y}%;width:${z}px;height:${z}px;transform:rotate(${Math.round(Math.random()*70)}deg)`)).join('');document.body.prepend(d)})();
+$('#ad').value=new Date().toISOString().slice(0,10);
+rMem();route();
+</script>
+<script type="module">
+/* Plano de fundo de todo o site: React Bits Particles (as pétalas de sakura continuam por cima) */
+import { createElement as h } from 'react';
+import { createRoot } from 'react-dom/client';
+import Particles from './components/Particles.js?v=3';
+createRoot(document.getElementById('particles')).render(h(Particles, {
+  particleColors: ['#ffa9fa', '#10b981', '#ec4899'],
+  particleCount: 2320, particleSpread: 12.5, speed: 0.56, particleBaseSize: 55, glow: 1.95, twinkle: 0.8,
+  moveParticlesOnHover: true, hoverEffect: 'parallax', sizeRandomness: 0.9, shape: 'circle', depthOfField: 0.25,
+  connections: false, connectionDistance: 110, particleHoverFactor: 3.7, hoverRadius: 140,
+  drift: 'forward', driftSpeed: 0.8, alphaParticles: true, disableRotation: true, cameraDistance: 32,
+  variation: 0, opacity: 1, clickBurst: true, intro: true, lightMode: false
+}));
+</script>
+<script type="module">
+/* Todas as palavras KAMIKAZE: React Bits GradientText */
+import { createElement as h } from 'react';
+import { createRoot } from 'react-dom/client';
+import GradientText from './components/GradientText.js?v=3';
+document.querySelectorAll('.kz,.logo').forEach(el => {
+  const text = el.textContent;
+  el.classList.add('gt');
+  createRoot(el).render(h(GradientText, { colors: ['#dd29d2', '#FF9FFC', '#B497CF', '#40ffaa'], animationSpeed: 5.5, variant: 'flow', glow: 0.4 }, text));
+});
+</script>
+<script type="module">
+/* Seletor de cargo: React Bits JellyRadio (cores do painel, cantos de 10px como os botões) */
+import { createElement as h } from 'react';
+import { createRoot } from 'react-dom/client';
+import JellyRadio from './components/JellyRadio.js';
+const JELLY = {
+  chipColor: 'var(--sf)', activeColor: 'var(--mag)', textColor: 'var(--ink)', activeTextColor: 'var(--on)',
+  size: 'md', gap: 8, radius: 10, swell: 0.2, barge: 6, shrink: 0.05, jelly: 1, bounce: 0.25, stagger: 22, stiffness: 580
+};
+const roots = new Map();
+window.kzJelly = {
+  on(el, props) { roots.get(el)?.unmount(); const r = createRoot(el); roots.set(el, r); r.render(h(JellyRadio, { ...JELLY, ...props })); },
+  off() { roots.forEach(r => r.unmount()); roots.clear(); }
+};
+window.dispatchEvent(new Event('kz-ready'));
+</script>
+</body>
+</html>
